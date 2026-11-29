@@ -61,9 +61,7 @@
                                      "header":  [
 
                                                 ],
-                                     "url":  {
-                                                 "raw":  "{{baseUrl}}/api/health"
-                                             }
+                                     "url": "{{baseUrl}}/api/health"
                                  },
                      "response":  [
 
@@ -92,9 +90,7 @@
                                                         "type":  "text"
                                                     }
                                                 ],
-                                     "url":  {
-                                                 "raw":  "{{baseUrl}}/api/auth/register"
-                                             },
+                                     "url": "{{baseUrl}}/api/auth/register",
                                      "body":  {
                                                   "mode":  "raw",
                                                   "raw":  "{\"name\":\"Bad User\",\"email\":\"bad@sai.edu\",\"password\":\"123\"}",
@@ -132,9 +128,7 @@
                                                         "type":  "text"
                                                     }
                                                 ],
-                                     "url":  {
-                                                 "raw":  "{{baseUrl}}/api/items"
-                                             },
+                                     "url": "{{baseUrl}}/api/items",
                                      "body":  {
                                                   "mode":  "raw",
                                                   "raw":  "{\"title\":\"Unauthorized item\",\"type\":\"lost\",\"category\":\"Other\",\"description\":\"Must be blocked\",\"location\":\"Gate\",\"building\":\"Main Block\",\"date\":\"2026-11-29\"}",
@@ -168,9 +162,7 @@
                                      "header":  [
 
                                                 ],
-                                     "url":  {
-                                                 "raw":  "{{baseUrl}}/api/dashboard/mine"
-                                             }
+                                     "url": "{{baseUrl}}/api/dashboard/mine"
                                  },
                      "response":  [
 
@@ -195,9 +187,7 @@
                                      "header":  [
 
                                                 ],
-                                     "url":  {
-                                                 "raw":  "{{baseUrl}}/api/items?status=all\u0026limit=100"
-                                             }
+                                     "url": "{{baseUrl}}/api/items?status=all\u0026limit=100"
                                  },
                      "response":  [
 
@@ -222,9 +212,7 @@
                                      "header":  [
 
                                                 ],
-                                     "url":  {
-                                                 "raw":  "{{baseUrl}}/api/items?q=card\u0026building=Main%20Block\u0026sort=newest"
-                                             }
+                                     "url": "{{baseUrl}}/api/items?q=card\u0026building=Main%20Block\u0026sort=newest"
                                  },
                      "response":  [
 
@@ -249,9 +237,7 @@
                                      "header":  [
 
                                                 ],
-                                     "url":  {
-                                                 "raw":  "{{baseUrl}}/api/items?type=unknown"
-                                             }
+                                     "url": "{{baseUrl}}/api/items?type=unknown"
                                  },
                      "response":  [
 
@@ -280,9 +266,7 @@
                                                         "type":  "text"
                                                     }
                                                 ],
-                                     "url":  {
-                                                 "raw":  "{{baseUrl}}/api/auth/register"
-                                             },
+                                     "url": "{{baseUrl}}/api/auth/register",
                                      "body":  {
                                                   "mode":  "raw",
                                                   "raw":  "{\"name\":\"Postman Student One\",\"email\":\"{{studentEmail}}\",\"password\":\"{{studentPassword}}\"}",
@@ -329,9 +313,7 @@
                                                         "type":  "text"
                                                     }
                                                 ],
-                                     "url":  {
-                                                 "raw":  "{{baseUrl}}/api/items"
-                                             },
+                                     "url": "{{baseUrl}}/api/items",
                                      "body":  {
                                                   "mode":  "raw",
                                                   "raw":  "{\"title\":\"Postman notebook {{studentEmail}}\",\"type\":\"lost\",\"category\":\"Books\",\"description\":\"Blue notebook with a label inside.\",\"location\":\"Library desk\",\"building\":\"Central Library\",\"date\":\"{{$isoTimestamp}}\"}",
@@ -365,9 +347,7 @@
                                      "header":  [
 
                                                 ],
-                                     "url":  {
-                                                 "raw":  "{{baseUrl}}/api/items/{{itemId}}"
-                                             }
+                                     "url": "{{baseUrl}}/api/items/{{itemId}}"
                                  },
                      "response":  [
 
@@ -396,9 +376,7 @@
                                                         "type":  "text"
                                                     }
                                                 ],
-                                     "url":  {
-                                                 "raw":  "{{baseUrl}}/api/items/{{itemId}}"
-                                             },
+                                     "url": "{{baseUrl}}/api/items/{{itemId}}",
                                      "body":  {
                                                   "mode":  "raw",
                                                   "raw":  "{\"description\":\"Updated description through the Postman API test.\"}",
@@ -436,9 +414,7 @@
                                                         "type":  "text"
                                                     }
                                                 ],
-                                     "url":  {
-                                                 "raw":  "{{baseUrl}}/api/auth/register"
-                                             },
+                                     "url": "{{baseUrl}}/api/auth/register",
                                      "body":  {
                                                   "mode":  "raw",
                                                   "raw":  "{\"name\":\"Postman Student Two\",\"email\":\"{{secondStudentEmail}}\",\"password\":\"{{secondStudentPassword}}\"}",
@@ -485,9 +461,7 @@
                                                         "type":  "text"
                                                     }
                                                 ],
-                                     "url":  {
-                                                 "raw":  "{{baseUrl}}/api/claims"
-                                             },
+                                     "url": "{{baseUrl}}/api/claims",
                                      "body":  {
                                                   "mode":  "raw",
                                                   "raw":  "{\"itemId\":\"{{itemId}}\",\"message\":\"I can identify the label and contents of this notebook.\",\"proof\":\"Blue initials on the inside cover\"}",
@@ -521,9 +495,7 @@
                                      "header":  [
 
                                                 ],
-                                     "url":  {
-                                                 "raw":  "{{baseUrl}}/api/dashboard/mine"
-                                             }
+                                     "url": "{{baseUrl}}/api/dashboard/mine"
                                  },
                      "response":  [
 
@@ -552,9 +524,7 @@
                                                         "type":  "text"
                                                     }
                                                 ],
-                                     "url":  {
-                                                 "raw":  "{{baseUrl}}/api/auth/login"
-                                             },
+                                     "url": "{{baseUrl}}/api/auth/login",
                                      "body":  {
                                                   "mode":  "raw",
                                                   "raw":  "{\"email\":\"{{adminEmail}}\",\"password\":\"{{adminPassword}}\"}",
@@ -588,9 +558,7 @@
                                      "header":  [
 
                                                 ],
-                                     "url":  {
-                                                 "raw":  "{{baseUrl}}/api/claims"
-                                             }
+                                     "url": "{{baseUrl}}/api/claims"
                                  },
                      "response":  [
 
@@ -619,9 +587,7 @@
                                                         "type":  "text"
                                                     }
                                                 ],
-                                     "url":  {
-                                                 "raw":  "{{baseUrl}}/api/claims/{{claimId}}/review"
-                                             },
+                                     "url": "{{baseUrl}}/api/claims/{{claimId}}/review",
                                      "body":  {
                                                   "mode":  "raw",
                                                   "raw":  "{\"status\":\"approved\"}",
@@ -655,9 +621,7 @@
                                      "header":  [
 
                                                 ],
-                                     "url":  {
-                                                 "raw":  "{{baseUrl}}/api/dashboard/admin"
-                                             }
+                                     "url": "{{baseUrl}}/api/dashboard/admin"
                                  },
                      "response":  [
 
@@ -682,9 +646,7 @@
                                      "header":  [
 
                                                 ],
-                                     "url":  {
-                                                 "raw":  "{{baseUrl}}/api/items/{{itemId}}"
-                                             }
+                                     "url": "{{baseUrl}}/api/items/{{itemId}}"
                                  },
                      "response":  [
 

@@ -10,6 +10,12 @@ A responsive full-stack portal for reporting campus lost and found items, search
 - Authentication: bcrypt password hashes and JWT in an HttpOnly cookie
 - Deployment: one Render web service
 
+## Live deployment
+
+- Website and API: https://sai-campus-lost-found.onrender.com
+- Public source: https://github.com/mouryagren59-creator/sai-campus-lost-found-portal
+- Render deploys the `main` branch on the free Singapore web service.
+
 ## Requirements
 
 - Node.js 20 or newer and npm
@@ -77,19 +83,19 @@ Passwords are hashed. The server assigns new accounts the user role; role values
 
 ## Postman / Newman
 
-Import postman/Campus-Lost-Found.postman_collection.json. Set baseUrl, adminEmail, and adminPassword in a local Postman environment. The ordered collection covers registration, validation, unauthenticated access, search, report creation and update, claims, authorization, dashboards, and cleanup.
+Import postman/Campus-Lost-Found.postman_collection.json. Set `baseUrl`, `adminEmail`, and `adminPassword` in a local Postman environment. The collection covers validation, unauthenticated access, search, report creation and update, claims, authorization, and dashboards. It deletes the generated report and its claims; the two synthetic test accounts remain in the database.
+
+To run the same collection with Newman, copy `postman/postman-environment.example.json` to `postman/local.environment.json`, set the admin password, then run:
+
+    npx --yes newman run postman/Campus-Lost-Found.postman_collection.json --environment postman/local.environment.json
 
 Do not put real credentials in the shared collection or commit a local Postman environment containing secrets.
 
 ## MongoDB Atlas and Render
 
-1. Create an Atlas cluster and a database user. Add an Atlas network access rule that permits the Render service to connect. For a student demo, a broad rule may be necessary; restrict it when possible.
-2. Copy the Atlas connection URI and use the sai_lost_found database. Keep its password private and URL-encode special characters in the password.
-3. Push this project to GitHub with render.yaml at the repository root.
-4. In Render, create a Blueprint from the repository. It builds with npm ci, starts with npm start, and checks /api/health.
-5. Set the Render environment variables MONGODB_URI and ADMIN_PASSWORD. The blueprint generates JWT_SECRET; it also sets the administrator email and name.
-6. Run npm run seed once against the Atlas URI to create the administrator and sample reports. The seed operation preserves existing reports and claims.
-7. Verify the deployed service health endpoint and run the Postman collection with the deployed URL.
+This project is connected to a free Atlas M0 cluster in Singapore and a free Render web service in Singapore. Render auto-deploys pushes to `main`. The Atlas access list allows this laptop and Render's shared Singapore outbound ranges; if Render's ranges change, update the Atlas access list from the service's **Connect → Outbound** details.
+
+The production Render service keeps `MONGODB_URI`, `JWT_SECRET`, and `ADMIN_PASSWORD` in its environment settings. The configured administrator email is `admin@saiuniversity.edu`. Keep the password and database URI private. The Atlas database is seeded with 12 sample reports, and the seed operation preserves user-created reports and claims.
 
 Never commit database URIs, passwords, API keys, .env, or production data. The optional item image field stores a URL; it does not upload image files. Render's local disk is not permanent storage.
 
