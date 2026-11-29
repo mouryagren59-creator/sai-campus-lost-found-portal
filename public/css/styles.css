@@ -45,7 +45,7 @@ img, canvas { display: block; max-width: 100%; }
 
 /* Floating glass navigation */
 .topbar {
-  position: sticky; top: 14px; width: min(1120px, calc(100% - 40px)); min-height: 66px;
+  position: sticky; z-index: 20; top: 14px; width: min(1120px, calc(100% - 40px)); min-height: 66px;
   margin: 14px auto -80px; padding: 9px 15px 9px 21px;
   display: flex; align-items: center; justify-content: space-between; gap: 20px;
   border: 1px solid rgba(255,255,255,.12); border-radius: 999px;
