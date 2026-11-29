@@ -1,0 +1,184 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sai University Campus Lost and Found Portal">
+  <meta name="theme-color" content="#08090C">
+  <title>Lost &amp; Found | Sai University</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css?v=20261129-red-noir">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Lost and Found, Sai University campus portal">
+      <span class="brand-mark" aria-hidden="true">LF</span>
+      <span class="brand-copy"><strong>LOST &amp; FOUND</strong><small>SAI UNIVERSITY CAMPUS PORTAL</small></span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#browse">Browse items</a>
+      <a href="#report">Report an item</a>
+      <button id="dashboardNav" class="nav-link hidden" type="button">Dashboard</button>
+    </nav>
+    <div class="nav-actions">
+      <span id="userLabel" class="user-label"></span>
+      <button id="loginOpen" class="btn btn-outline" type="button">Login</button>
+      <button id="registerOpen" class="btn btn-primary" type="button">Create account</button>
+      <button id="logoutBtn" class="btn btn-outline hidden" type="button">Logout</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero" aria-labelledby="heroTitle">
+      <canvas id="lightRaysCanvas" class="light-rays" aria-hidden="true"></canvas>
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <span class="eyebrow"><i aria-hidden="true"></i> SAI UNIVERSITY · CAMPUS LOST &amp; FOUND</span>
+          <h1 id="heroTitle">Lost <em>&amp; Found</em></h1>
+          <p class="hero-intro">A campus place to report what you have lost, return what you have found, and help belongings find their way home.</p>
+          <div class="hero-actions">
+            <a href="#browse" class="btn btn-primary">Browse lost &amp; found <span aria-hidden="true">↗</span></a>
+            <button id="reportCta" class="btn btn-light" type="button">Report an item <span aria-hidden="true">↗</span></button>
+          </div>
+          <div class="hero-footnote"><span>LOST SOMETHING?</span><span class="footnote-rule"></span><span>FOUND SOMETHING?</span></div>
+        </div>
+        <div class="hero-art" aria-label="Illustration of found campus belongings">
+          <div class="orbit orbit-outer" aria-hidden="true"></div>
+          <div class="orbit orbit-inner" aria-hidden="true"></div>
+          <div class="orbit-core" aria-hidden="true"><span>LOST<br>&amp; FOUND</span></div>
+          <article class="floating-card card-id">
+            <span class="card-index">01 / FOUND ON CAMPUS</span>
+            <div class="card-symbol id-symbol" aria-hidden="true">ID</div>
+            <div><strong>Student ID card</strong><small>Main Block · 10:42 AM</small></div>
+            <span class="card-status"><i></i> Help it find its owner</span>
+          </article>
+          <article class="floating-card card-keys">
+            <span class="card-index">02 / EVERYDAY ESSENTIAL</span>
+            <div class="card-symbol key-symbol" aria-hidden="true">⌘</div>
+            <div><strong>Keys &amp; essentials</strong><small>Every item has a way home.</small></div>
+          </article>
+          <span class="art-caption">CAMPUS LOST &amp; FOUND <b>·</b> REUNITED WITH CARE</span>
+        </div>
+      </div>
+      <span class="hero-index" aria-hidden="true">09 — SU</span>
+    </section>
+
+    <section class="stats-strip" aria-label="Campus listing summary">
+      <div class="stats-inner">
+        <div class="stat"><strong id="statOpen">—</strong><span>Open reports</span></div>
+        <div class="stat"><strong id="statLost">—</strong><span>Lost items</span></div>
+        <div class="stat"><strong id="statFound">—</strong><span>Found items</span></div>
+        <p class="stats-message">A little help from our community<br><b>goes a long way.</b></p>
+        <span class="stats-mark" aria-hidden="true">LF / SU</span>
+      </div>
+    </section>
+
+    <section id="browse" class="section browse-section">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow eyebrow-dark">THE COMMUNITY BOARD <b>— 01</b></span>
+          <h2>Recently reported<br><em>on campus.</em></h2>
+          <p>Search the listings or narrow your view by place and type.</p>
+        </div>
+        <span class="live-pill"><i></i> LIVE LISTINGS</span>
+      </div>
+      <div class="filters" role="search" aria-label="Filter campus reports">
+        <label class="searchbox" for="searchInput"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Search item, description or place"></label>
+        <label class="filter-control"><span>Listing type</span><select id="typeFilter" aria-label="Filter by listing type"><option value="">All reports</option><option value="lost">Lost</option><option value="found">Found</option></select></label>
+        <label class="filter-control"><span>Category</span><select id="categoryFilter" aria-label="Filter by category"><option value="">All categories</option><option>Electronics</option><option>ID Card</option><option>Books</option><option>Accessories</option><option>Clothing</option><option>Keys</option><option>Bags</option><option>Other</option></select></label>
+        <label class="filter-control"><span>Building</span><input id="buildingFilter" type="search" placeholder="Any building"></label>
+        <label class="filter-control"><span>Location</span><input id="locationFilter" type="search" placeholder="Any location"></label>
+        <label class="filter-control"><span>Sort by date</span><select id="sortFilter" aria-label="Sort by date"><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select></label>
+        <button id="clearFilters" class="btn btn-quiet" type="button">Clear filters</button>
+      </div>
+      <div id="itemsGrid" class="items-grid" aria-live="polite">
+        <div class="empty-state"><span class="loader-mark" aria-hidden="true">LF</span><p>Finding the latest campus reports…</p></div>
+      </div>
+      <div id="resultsCount" class="results-count"></div>
+    </section>
+
+    <section id="report" class="report-band">
+      <div class="report-copy">
+        <span class="eyebrow">BE PART OF THE SOLUTION <b>— 02</b></span>
+        <h2>Found something?<br><em>Make someone’s day.</em></h2>
+        <p>Or tell us what you’ve misplaced. A clear report helps the right person find it.</p>
+      </div>
+      <button id="reportBandCta" class="btn btn-light" type="button">Create a report <span aria-hidden="true">↗</span></button>
+    </section>
+
+    <section id="dashboard" class="section dashboard-section hidden">
+      <div class="section-heading">
+        <div><span class="eyebrow eyebrow-dark">YOUR ACTIVITY <b>— 03</b></span><h2>Your dashboard.</h2><p>Keep track of your reports and recovery requests.</p></div>
+      </div>
+      <div id="dashboardContent" class="dashboard-content"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="#home"><span class="brand-mark" aria-hidden="true">LF</span><span class="brand-copy"><strong>LOST &amp; FOUND</strong><small>SAI UNIVERSITY CAMPUS PORTAL</small></span></a>
+    <p>Built for a more connected campus community.</p>
+    <span class="footer-meta">WEB TECHNOLOGY &amp; INTERNET PROGRAMMING · 2026—27</span>
+  </footer>
+
+  <div id="authModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="modal-panel">
+      <button class="modal-close" data-close="authModal" type="button" aria-label="Close">×</button>
+      <span class="eyebrow eyebrow-dark">WELCOME TO THE COMMUNITY</span>
+      <h2 id="authTitle">Log in</h2>
+      <form id="authForm">
+        <div id="nameField" class="form-field hidden"><label for="authName">Full name</label><input id="authName" name="name" maxlength="80" autocomplete="name"></div>
+        <div class="form-field"><label for="authEmail">University email</label><input id="authEmail" name="email" type="email" required autocomplete="email" placeholder="you@saiuniversity.edu"></div>
+        <div class="form-field"><label for="authPassword">Password</label><input id="authPassword" name="password" type="password" required minlength="8" autocomplete="current-password"></div>
+        <button class="btn btn-primary full" type="submit" id="authSubmit">Login</button>
+      </form>
+      <p id="authSwitch" class="switch-text">New here? <button type="button" id="switchAuth">Create an account</button></p>
+    </div>
+  </div>
+
+  <div id="itemModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="itemModalTitle">
+    <div class="modal-panel modal-wide">
+      <button class="modal-close" data-close="itemModal" type="button" aria-label="Close">×</button>
+      <span class="eyebrow eyebrow-dark">CAMPUS COMMUNITY BOARD</span>
+      <h2 id="itemModalTitle">Report an item</h2>
+      <form id="itemForm" class="form-grid">
+        <label>Report type<select name="type" required><option value="lost">I lost an item</option><option value="found">I found an item</option></select></label>
+        <label>Item name<input name="title" required maxlength="100" placeholder="e.g. Black wireless earbuds"></label>
+        <label>Category<select name="category" required><option value="">Choose category</option><option>Electronics</option><option>ID Card</option><option>Books</option><option>Accessories</option><option>Clothing</option><option>Keys</option><option>Bags</option><option>Other</option></select></label>
+        <label>Campus building<input name="building" required maxlength="100" placeholder="e.g. Central Library"></label>
+        <label>Specific location<input name="location" required maxlength="140" placeholder="e.g. Reading Hall, 1st floor"></label>
+        <label>Date lost / found<input name="date" type="date" required></label>
+        <label class="span-2">Description<textarea name="description" rows="4" required maxlength="1500" placeholder="Describe identifying details. Avoid posting private information."></textarea></label>
+        <label class="span-2">Image URL (optional)<input name="imageUrl" type="url" placeholder="https://example.com/item.jpg"></label>
+        <button class="btn btn-primary span-2" type="submit">Publish report <span aria-hidden="true">↗</span></button>
+      </form>
+    </div>
+  </div>
+
+  <div id="detailModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="modal-panel modal-wide">
+      <button class="modal-close" data-close="detailModal" type="button" aria-label="Close">×</button>
+      <div id="detailContent"></div>
+    </div>
+  </div>
+
+  <div id="claimModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="claimTitle">
+    <div class="modal-panel">
+      <button class="modal-close" data-close="claimModal" type="button" aria-label="Close">×</button>
+      <span class="eyebrow eyebrow-dark">RECOVERY REQUEST</span>
+      <h2 id="claimTitle">Claim this item</h2>
+      <form id="claimForm">
+        <input type="hidden" name="itemId">
+        <div class="form-field"><label for="claimMessage">Why do you believe this item is yours?</label><textarea id="claimMessage" name="message" rows="4" required maxlength="1000" placeholder="Describe a detail only the owner would know…"></textarea></div>
+        <div class="form-field"><label for="claimProof">Additional proof (optional)</label><input id="claimProof" name="proof" placeholder="Any extra identifying information"></div>
+        <button class="btn btn-primary full" type="submit">Submit claim <span aria-hidden="true">↗</span></button>
+      </form>
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./js/app.js?v=20261129-red-noir"></script>
+  <script src="./js/design-enhancements.js?v=20261129-red-noir"></script>
+</body>
+</html>

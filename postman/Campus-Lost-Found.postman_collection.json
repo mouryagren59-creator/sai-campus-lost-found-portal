@@ -1,0 +1,705 @@
+{
+    "info":  {
+                 "_postman_id":  "c92b4668-7b66-4b23-9ad0-7c5eaa9b4fc8",
+                 "name":  "Sai Campus Lost and Found API",
+                 "description":  "Run in order against a local or deployed API. Set baseUrl, adminEmail, and adminPassword in a local environment. Requests register unique test users, exercise protected workflows, and remove the generated test item at the end.",
+                 "schema":  "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+             },
+    "variable":  [
+                     {
+                         "key":  "baseUrl",
+                         "value":  "http://localhost:5000",
+                         "type":  "string"
+                     },
+                     {
+                         "key":  "adminEmail",
+                         "value":  "admin@saiuniversity.edu",
+                         "type":  "string"
+                     },
+                     {
+                         "key":  "adminPassword",
+                         "value":  "",
+                         "type":  "string"
+                     },
+                     {
+                         "key":  "studentEmail",
+                         "value":  "",
+                         "type":  "string"
+                     },
+                     {
+                         "key":  "studentPassword",
+                         "value":  "StudentTest@2026",
+                         "type":  "string"
+                     },
+                     {
+                         "key":  "secondStudentEmail",
+                         "value":  "",
+                         "type":  "string"
+                     },
+                     {
+                         "key":  "secondStudentPassword",
+                         "value":  "StudentTest@2026",
+                         "type":  "string"
+                     },
+                     {
+                         "key":  "itemId",
+                         "value":  "",
+                         "type":  "string"
+                     },
+                     {
+                         "key":  "claimId",
+                         "value":  "",
+                         "type":  "string"
+                     }
+                 ],
+    "item":  [
+                 {
+                     "name":  "01 Health check",
+                     "id":  "505c011c-4b29-4b34-99f7-0578e4fd9ed2",
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/api/health"
+                                             }
+                                 },
+                     "response":  [
+
+                                  ],
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\"Health returns 200\",function(){pm.response.to.have.status(200);});pm.test(\"API status is ok\",function(){pm.expect(pm.response.json().status).to.eql(\"ok\");});"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "02 Invalid registration",
+                     "id":  "860f511c-5e51-4585-b21d-8ef6aa78b34a",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json",
+                                                        "type":  "text"
+                                                    }
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/api/auth/register"
+                                             },
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\"name\":\"Bad User\",\"email\":\"bad@sai.edu\",\"password\":\"123\"}",
+                                                  "options":  {
+                                                                  "raw":  {
+                                                                              "language":  "json"
+                                                                          }
+                                                              }
+                                              }
+                                 },
+                     "response":  [
+
+                                  ],
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\"Invalid registration returns 400\",function(){pm.response.to.have.status(400);});"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "03 Unauthorized item creation",
+                     "id":  "893b2d2d-b992-4a5a-874d-46fb40a86fc8",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json",
+                                                        "type":  "text"
+                                                    }
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/api/items"
+                                             },
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\"title\":\"Unauthorized item\",\"type\":\"lost\",\"category\":\"Other\",\"description\":\"Must be blocked\",\"location\":\"Gate\",\"building\":\"Main Block\",\"date\":\"2026-11-29\"}",
+                                                  "options":  {
+                                                                  "raw":  {
+                                                                              "language":  "json"
+                                                                          }
+                                                              }
+                                              }
+                                 },
+                     "response":  [
+
+                                  ],
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\"Protected create returns 401\",function(){pm.response.to.have.status(401);});"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "04 Unauthorized dashboard",
+                     "id":  "051cf9e0-8305-46af-8b86-d44bde24176a",
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/api/dashboard/mine"
+                                             }
+                                 },
+                     "response":  [
+
+                                  ],
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\"Protected dashboard returns 401\",function(){pm.response.to.have.status(401);});"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "05 Get all items",
+                     "id":  "0b3c2d7b-8e77-4110-a083-d6bf8aa11bf2",
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/api/items?status=all\u0026limit=100"
+                                             }
+                                 },
+                     "response":  [
+
+                                  ],
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\"Items endpoint returns 200\",function(){pm.response.to.have.status(200);});pm.test(\"Items response has an array\",function(){pm.expect(pm.response.json().items).to.be.an(\"array\");});"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "06 Search and building filter",
+                     "id":  "c0e36671-431b-4f6c-9ab7-32540c2e0f37",
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/api/items?q=card\u0026building=Main%20Block\u0026sort=newest"
+                                             }
+                                 },
+                     "response":  [
+
+                                  ],
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\"Combined search returns 200\",function(){pm.response.to.have.status(200);});pm.test(\"Filtered response has an array\",function(){pm.expect(pm.response.json().items).to.be.an(\"array\");});"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "07 Reject invalid listing type filter",
+                     "id":  "47629728-d27b-42af-a314-d2a91dd4df27",
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/api/items?type=unknown"
+                                             }
+                                 },
+                     "response":  [
+
+                                  ],
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\"Invalid filter returns 400\",function(){pm.response.to.have.status(400);});"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "08 Register first student",
+                     "id":  "1d9e520f-4e2e-43e9-869a-09ad9ce03c0d",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json",
+                                                        "type":  "text"
+                                                    }
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/api/auth/register"
+                                             },
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\"name\":\"Postman Student One\",\"email\":\"{{studentEmail}}\",\"password\":\"{{studentPassword}}\"}",
+                                                  "options":  {
+                                                                  "raw":  {
+                                                                              "language":  "json"
+                                                                          }
+                                                              }
+                                              }
+                                 },
+                     "response":  [
+
+                                  ],
+                     "event":  [
+                                   {
+                                       "listen":  "prerequest",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.collectionVariables.set(\"studentEmail\",\"postman.student.\"+Date.now()+\"@saiuniversity.edu\");"
+                                                               ]
+                                                  }
+                                   },
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\"Student registration returns 201\",function(){pm.response.to.have.status(201);});pm.test(\"New account is not admin\",function(){pm.expect(pm.response.json().user.role).to.eql(\"user\");});"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "09 Create lost report",
+                     "id":  "bf314774-496d-4c6e-80c5-f5df60ed7360",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json",
+                                                        "type":  "text"
+                                                    }
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/api/items"
+                                             },
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\"title\":\"Postman notebook {{studentEmail}}\",\"type\":\"lost\",\"category\":\"Books\",\"description\":\"Blue notebook with a label inside.\",\"location\":\"Library desk\",\"building\":\"Central Library\",\"date\":\"{{$isoTimestamp}}\"}",
+                                                  "options":  {
+                                                                  "raw":  {
+                                                                              "language":  "json"
+                                                                          }
+                                                              }
+                                              }
+                                 },
+                     "response":  [
+
+                                  ],
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\"Report creation returns 201\",function(){pm.response.to.have.status(201);});var result=pm.response.json();pm.collectionVariables.set(\"itemId\",result.item._id);pm.test(\"Created report has an ID\",function(){pm.expect(result.item._id).to.be.a(\"string\");});"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "10 Get report by ID",
+                     "id":  "cbf3e981-1771-490d-9451-d3fc696aa23d",
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/api/items/{{itemId}}"
+                                             }
+                                 },
+                     "response":  [
+
+                                  ],
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\"Report lookup returns 200\",function(){pm.response.to.have.status(200);});pm.test(\"Lookup returns the created title\",function(){pm.expect(pm.response.json().item._id).to.eql(pm.collectionVariables.get(\"itemId\"));});"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "11 Update report",
+                     "id":  "96c4b814-abe7-42fb-ac4e-5397cc6eada1",
+                     "request":  {
+                                     "method":  "PATCH",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json",
+                                                        "type":  "text"
+                                                    }
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/api/items/{{itemId}}"
+                                             },
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\"description\":\"Updated description through the Postman API test.\"}",
+                                                  "options":  {
+                                                                  "raw":  {
+                                                                              "language":  "json"
+                                                                          }
+                                                              }
+                                              }
+                                 },
+                     "response":  [
+
+                                  ],
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\"Owner update returns 200\",function(){pm.response.to.have.status(200);});pm.test(\"Description was updated\",function(){pm.expect(pm.response.json().item.description).to.eql(\"Updated description through the Postman API test.\");});"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "12 Register second student",
+                     "id":  "c026cef4-bba2-4370-bfdf-2c2bb19d7b80",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json",
+                                                        "type":  "text"
+                                                    }
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/api/auth/register"
+                                             },
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\"name\":\"Postman Student Two\",\"email\":\"{{secondStudentEmail}}\",\"password\":\"{{secondStudentPassword}}\"}",
+                                                  "options":  {
+                                                                  "raw":  {
+                                                                              "language":  "json"
+                                                                          }
+                                                              }
+                                              }
+                                 },
+                     "response":  [
+
+                                  ],
+                     "event":  [
+                                   {
+                                       "listen":  "prerequest",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.collectionVariables.set(\"secondStudentEmail\",\"postman.claimant.\"+Date.now()+\"@saiuniversity.edu\");"
+                                                               ]
+                                                  }
+                                   },
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\"Second registration returns 201\",function(){pm.response.to.have.status(201);});"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "13 Submit claim as second student",
+                     "id":  "c7af8650-db24-47d3-80cb-7d1ae3544a31",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json",
+                                                        "type":  "text"
+                                                    }
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/api/claims"
+                                             },
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\"itemId\":\"{{itemId}}\",\"message\":\"I can identify the label and contents of this notebook.\",\"proof\":\"Blue initials on the inside cover\"}",
+                                                  "options":  {
+                                                                  "raw":  {
+                                                                              "language":  "json"
+                                                                          }
+                                                              }
+                                              }
+                                 },
+                     "response":  [
+
+                                  ],
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\"Claim submission returns 201\",function(){pm.response.to.have.status(201);});pm.collectionVariables.set(\"claimId\",pm.response.json().claim._id);"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "14 User dashboard",
+                     "id":  "9c8f951a-b10e-4099-b7c0-712b731a0651",
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/api/dashboard/mine"
+                                             }
+                                 },
+                     "response":  [
+
+                                  ],
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\"User dashboard returns 200\",function(){pm.response.to.have.status(200);});pm.test(\"Dashboard includes the submitted claim\",function(){var ids=pm.response.json().claims.map(function(claim){return claim._id;});pm.expect(ids).to.include(pm.collectionVariables.get(\"claimId\"));});"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "15 Login administrator",
+                     "id":  "9a5dc4c9-9725-4d14-ab28-c1e530996114",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json",
+                                                        "type":  "text"
+                                                    }
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/api/auth/login"
+                                             },
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\"email\":\"{{adminEmail}}\",\"password\":\"{{adminPassword}}\"}",
+                                                  "options":  {
+                                                                  "raw":  {
+                                                                              "language":  "json"
+                                                                          }
+                                                              }
+                                              }
+                                 },
+                     "response":  [
+
+                                  ],
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\"Administrator login returns 200\",function(){pm.response.to.have.status(200);});pm.test(\"Signed-in account is admin\",function(){pm.expect(pm.response.json().user.role).to.eql(\"admin\");});"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "16 Administrator lists claims",
+                     "id":  "049609a2-d55a-4ea6-a6d2-66fb971d6e2f",
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/api/claims"
+                                             }
+                                 },
+                     "response":  [
+
+                                  ],
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\"Admin claims endpoint returns 200\",function(){pm.response.to.have.status(200);});pm.test(\"Claims response has an array\",function(){pm.expect(pm.response.json().claims).to.be.an(\"array\");});"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "17 Approve claim",
+                     "id":  "d4de47b4-868f-4484-be78-adc7124399ce",
+                     "request":  {
+                                     "method":  "PATCH",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json",
+                                                        "type":  "text"
+                                                    }
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/api/claims/{{claimId}}/review"
+                                             },
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\"status\":\"approved\"}",
+                                                  "options":  {
+                                                                  "raw":  {
+                                                                              "language":  "json"
+                                                                          }
+                                                              }
+                                              }
+                                 },
+                     "response":  [
+
+                                  ],
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\"Claim review returns 200\",function(){pm.response.to.have.status(200);});pm.test(\"Claim was approved\",function(){pm.expect(pm.response.json().claim.status).to.eql(\"approved\");});"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "18 Administrator dashboard",
+                     "id":  "b72dce57-2603-4d67-bb07-edb9889f3a8f",
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/api/dashboard/admin"
+                                             }
+                                 },
+                     "response":  [
+
+                                  ],
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\"Admin dashboard returns 200\",function(){pm.response.to.have.status(200);});pm.test(\"Dashboard includes sample statistics\",function(){pm.expect(pm.response.json().stats).to.have.property(\"items\");});"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 },
+                 {
+                     "name":  "19 Remove generated test report",
+                     "id":  "b83b94fc-6a10-49a5-b684-05e0a2c0fa7b",
+                     "request":  {
+                                     "method":  "DELETE",
+                                     "header":  [
+
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/api/items/{{itemId}}"
+                                             }
+                                 },
+                     "response":  [
+
+                                  ],
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\"Test cleanup returns 200\",function(){pm.response.to.have.status(200);});"
+                                                               ]
+                                                  }
+                                   }
+                               ]
+                 }
+             ]
+}
