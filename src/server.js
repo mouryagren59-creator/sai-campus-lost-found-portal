@@ -15,7 +15,7 @@ app.use("/api", rateLimit({ windowMs: 15 * 60 * 1000, limit: 300, standardHeader
 app.use(express.static(path.join(__dirname, "..", "public")));
 app.use("/uploads", express.static(path.join(__dirname, "..", "uploads")));
 
-app.get("/api/health", (req, res) => res.json({ status: "ok", service: "Sai Campus Lost and Found API" }));
+app.get("/api/health", (req, res) => res.json({ status: "ok", service: "CampusFind API" }));
 app.use("/api/auth", require("./routes/auth"));
 app.use("/api/items", require("./routes/items"));
 app.use("/api/claims", require("./routes/claims"));

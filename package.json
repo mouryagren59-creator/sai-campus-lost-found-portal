@@ -1,7 +1,7 @@
 {
   "name": "sai-campus-lost-found",
   "version": "1.0.0",
-  "description": "Campus Lost and Found Portal - Sai University Web Technology project",
+  "description": "CampusFind lost and found portal for the Sai University community",
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",

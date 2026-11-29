@@ -19,7 +19,7 @@ $$("[data-close]").forEach(b=>b.addEventListener("click",()=>closeModal(b.datase
 $$(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)m.classList.add("hidden")}));
 function authUI(){
   $("#loginOpen").classList.toggle("hidden",!!currentUser); $("#registerOpen").classList.toggle("hidden",!!currentUser);
-  $("#logoutBtn").classList.toggle("hidden",!currentUser); $("#dashboardNav").classList.toggle("hidden",!currentUser);
+  $("#logoutBtn").classList.toggle("hidden",!currentUser); $("#dashboardNav").classList.remove("hidden");
   $("#userLabel").textContent=currentUser?`Hi, ${currentUser.name}`:"";
 }
 function setAuthMode(mode){
@@ -33,11 +33,11 @@ $("#loginOpen").onclick=()=>{setAuthMode("login");openModal("authModal")};
 $("#registerOpen").onclick=()=>{setAuthMode("register");openModal("authModal")};
 $("#authForm").addEventListener("submit",async e=>{
   e.preventDefault(); const body=Object.fromEntries(new FormData(e.target));
-  try{const data=await api(`/auth/${authMode}`,{method:"POST",body:JSON.stringify(body)});currentUser=data.user;authUI();closeModal("authModal");e.target.reset();toast(data.message);loadDashboard();}
+  try{const data=await api(`/auth/${authMode}`,{method:"POST",body:JSON.stringify(body)});currentUser=data.user;authUI();closeModal("authModal");e.target.reset();toast(data.message);await showDashboard();}
   catch(err){toast(err.message)}
 });
 $("#logoutBtn").onclick=async()=>{try{await api("/auth/logout",{method:"POST"});currentUser=null;authUI();$("#dashboard").classList.add("hidden");toast("You have logged out.");}catch(e){toast(e.message)}};
-$("#dashboardNav").onclick=()=>{loadDashboard();$("#dashboard").classList.remove("hidden");$("#dashboard").scrollIntoView({behavior:"smooth"})};
+$("#dashboardNav").onclick=showDashboard;
 function openReport(){if(!currentUser){toast("Please log in before publishing a report.");setAuthMode("login");openModal("authModal");return;}editingItemId=null;$("#itemModalTitle").textContent="Report an item";$("#itemForm").reset();$("#itemForm [name=date]").value=new Date().toISOString().slice(0,10);openModal("itemModal")}
 $("#reportCta").onclick=openReport;
 $("#reportBandCta").onclick=openReport;
@@ -105,6 +105,12 @@ async function loadDashboard(){
   $$('[data-admin-status]').forEach(sel=>sel.onchange=async()=>{try{await api(`/items/${sel.dataset.adminStatus}`,{method:"PATCH",body:JSON.stringify({status:sel.value})});toast("Item status updated.");loadItems();loadStats();}catch(e){toast(e.message)}});
   $$('[data-review]').forEach(b=>b.onclick=async()=>{try{await api(`/claims/${b.dataset.review}/review`,{method:"PATCH",body:JSON.stringify({status:b.dataset.status})});toast(`Claim ${b.dataset.status}.`);loadDashboard();loadItems();}catch(e){toast(e.message)}});
  }catch(e){toast(e.message)}
+}
+async function showDashboard(){
+ if(!currentUser){toast("Log in to view your dashboard.");setAuthMode("login");openModal("authModal");return;}
+ const section=$("#dashboard");section.classList.remove("hidden");
+ $("#dashboardContent").innerHTML='<div class="empty-state">Loading your dashboard…</div>';
+ await loadDashboard();section.scrollIntoView({behavior:"smooth",block:"start"});
 }
 async function init(){
  try{const data=await api("/auth/me");currentUser=data.user;}catch(e){}

@@ -1,6 +1,6 @@
-﻿# Sai University Campus Lost & Found Portal
+# CampusFind — Sai University Lost & Found
 
-A responsive full-stack portal for reporting campus lost and found items, searching listings, submitting claims, and reviewing claims as an administrator.
+CampusFind is a responsive full-stack portal for the Sai University community to report lost and found items, search listings, submit claims, and review claims as an administrator.
 
 ## Technology
 

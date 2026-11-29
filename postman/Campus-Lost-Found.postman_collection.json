@@ -1,7 +1,7 @@
 {
     "info":  {
                  "_postman_id":  "c92b4668-7b66-4b23-9ad0-7c5eaa9b4fc8",
-                 "name":  "Sai Campus Lost and Found API",
+                 "name":  "CampusFind API",
                  "description":  "Run in order against a local or deployed API. Set baseUrl, adminEmail, and adminPassword in a local environment. Requests register unique test users, exercise protected workflows, and remove the generated test item at the end.",
                  "schema":  "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
              },
